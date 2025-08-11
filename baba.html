@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>NUMBER GUESSING GAME </title>
+        <style>
+            body {
+    font-family: sans-serif;
+    text-align: center;
+    margin-top: 100px;
+}
+input, button {
+    padding: 10px;
+    margin: 5px;
+    font-size: 16px;
+}
+p#result {
+    margin-top: 20px;
+    color: #333;
+    font-weight: bold;
+}
+        </style>
+    </head>
+    <body>
+
+        <h1> GUESS THE NUMBER GAME</h1>
+        <p> Guess the number between 1  and 100</p>
+         
+          <input type ="number" id = "guessInput" placeholder="Enter your guessing number">
+           <button onclick="checkGuess()">Submit</button>
+<p id = "result"></p>
+
+
+
+         <script>
+            
+            let a = Math.floor(Math.random() *100 ) + 1
+
+let score = 100;
+
+
+function checkGuess() {
+      let imp = document.getElementById("guessInput").value;
+      imp = Number.parseInt(imp);
+
+
+
+if(imp == a){
+ document.getElementById("result").innerText = 
+ "congratulation budday : You enteredd a carrect number   "  +
+`in ${100- score} chance`;
+return;
+}
+
+if(isNaN(imp)){
+   document.getElementById("result").innerText = "Bhai number likhna he ! ye nahi ";
+return;
+}
+score--;
+
+if(imp < 1 || imp >100){
+ document.getElementById("result").innerText = "please ! shuld be entered number betweem 1 to 100" ;
+return;
+}
+
+
+else if(imp > a){
+   document.getElementById("result").innerText = "Too Hight ! try again ";
+}
+
+else if(imp < a){
+ document.getElementById("result").innerText = "Too Low ! try again";
+}
+
+
+
+}
+         </script>
+
+    </body>
+</html>
